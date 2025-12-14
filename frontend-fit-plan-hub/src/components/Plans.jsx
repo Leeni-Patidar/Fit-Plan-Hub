@@ -9,8 +9,8 @@ export default function Plans() {
     {
       name: "Basic",
       trainer: "Sarah Johnson",
-      price: "Rs29",
-      period: "month",
+      price: "Rs 629",
+      period: "1 month",
       description: "Perfect for beginners starting their fitness journey",
       features: [
         "Access to 100+ basic plans",
@@ -24,8 +24,8 @@ export default function Plans() {
     {
       name: "Pro",
       trainer: "Mike Chen",
-      price: "Rs59",
-      period: "month",
+      price: "Rs 1059",
+      period: "3 month",
       description: "For serious fitness enthusiasts",
       features: [
         "Access to 500+ plans",
@@ -41,8 +41,8 @@ export default function Plans() {
     {
       name: "Elite",
       trainer: "Emily Rodriguez",
-      price: "Rs99",
-      period: "month",
+      price: "Rs 999",
+      period: "90 days",
       description: "Ultimate package for transformation",
       features: [
         "Access to all premium plans",
@@ -58,8 +58,23 @@ export default function Plans() {
     },
   ]
 
+  const handleSubscribeClick = () => {
+    const token = localStorage.getItem("token")
+    if (!token) {
+      // redirect unauthenticated users to login
+      window.location.href = "/login"
+      return
+    }
+
+    // user is logged in -> TODO: start subscribe flow
+    // For now redirect to user dashboard or implement subscribe API call
+    window.location.href = "/user"
+  }
+
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       <div className="max-w-7xl mx-auto px-4 py-16">
 
         {/* Header */}
@@ -75,12 +90,12 @@ export default function Plans() {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`bg-gray-900 rounded-lg p-8 relative Rs{
-                plan.popular ? "ring-2 ring-purple-500 scale-105" : ""
+              className={`bg-gray-900 rounded-lg p-8 relative ${
+                plan.popular ? "ring-2 ring-blue-500 scale-105" : ""
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-purple-500 px-4 py-1 rounded-full text-sm font-bold">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 px-4 py-1 rounded-full text-sm font-bold">
                   MOST POPULAR
                 </div>
               )}
@@ -89,10 +104,10 @@ export default function Plans() {
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold mb-1">{plan.name}</h3>
                 <p className="text-sm text-gray-400 mb-2">
-                  Trainer: <span className="text-purple-400">{plan.trainer}</span>
+                  Trainer: <span className="text-blue-400">{plan.trainer}</span>
                 </p>
                 <div className="flex justify-center items-baseline">
-                  <span className="text-5xl font-bold text-purple-500">
+                  <span className="text-5xl font-bold text-blue-500">
                     {plan.price}
                   </span>
                   <span className="text-gray-400 ml-2">/{plan.period}</span>
@@ -110,7 +125,7 @@ export default function Plans() {
                     {plan.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start">
                         <Check
-                          className="text-purple-500 mr-3 mt-1"
+                          className="text-blue-500 mr-3 mt-1"
                           size={20}
                         />
                         <span className="text-gray-300">{feature}</span>
@@ -119,11 +134,12 @@ export default function Plans() {
                   </ul>
 
                   <button
-                    className={`w-full py-3 rounded-lg font-bold transition Rs{
+                    className={`w-full py-3 rounded-lg font-bold transition ${
                       plan.popular
-                        ? "bg-purple-500 hover:bg-purple-600"
+                        ? "bg-blue-500 hover:bg-blue-600"
                         : "bg-gray-800 hover:bg-gray-700"
                     }`}
+                    onClick={handleSubscribeClick}
                   >
                     Get Started
                   </button>
@@ -134,7 +150,7 @@ export default function Plans() {
                   <p className="text-sm text-gray-500 mb-4">
                     Subscribe to view full plan details
                   </p>
-                  <button className="bg-purple-500 hover:bg-purple-600 px-6 py-2 rounded-lg font-bold">
+                  <button onClick={handleSubscribeClick} className="bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded-lg font-bold">
                     Subscribe Now
                   </button>
                 </div>

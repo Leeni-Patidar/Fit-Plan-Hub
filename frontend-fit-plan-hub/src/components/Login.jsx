@@ -46,7 +46,9 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+    <div className="min-h-screen text-white flex items-center justify-center px-4" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold">Welcome Back</h1>
@@ -68,7 +70,7 @@ export default function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <input
@@ -77,13 +79,13 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <div className="text-right">
               <Link
                 to="/forgot-password"
-                className="text-sm text-purple-400 hover:underline"
+                className="text-sm text-blue-400 hover:underline"
               >
                 Forgot password?
               </Link>
@@ -92,7 +94,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-purple-600 py-3 rounded-lg font-medium hover:bg-purple-700 transition disabled:opacity-50"
+              className="w-full bg-blue-600 py-3 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-50"
             >
               {loading ? "Logging in..." : "Login"}
             </button>
@@ -100,7 +102,7 @@ export default function Login() {
 
           <p className="text-center text-gray-400 mt-6">
             Don't have an account?{" "}
-            <Link to="/signup" className="text-purple-400 hover:underline">
+            <Link to="/signup" className="text-blue-400 hover:underline">
               Sign up
             </Link>
           </p>

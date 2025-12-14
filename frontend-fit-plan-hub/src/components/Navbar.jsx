@@ -149,7 +149,7 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => (role === "trainer" ? navigate("/trainer") : navigate("/user"))}
-                className="ml-4 w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-semibold"
+                className="ml-4 w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold"
                 title="Profile"
               >
                 {userInitial}
@@ -239,7 +239,7 @@ export default function Navbar() {
             <div className="mt-3 text-center">
               <button
                 onClick={() => (role === "trainer" ? navigate("/trainer") : navigate("/user"))}
-                className="mx-auto w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center text-white font-semibold"
+                className="mx-auto w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold"
               >
                 {userInitial}
               </button>

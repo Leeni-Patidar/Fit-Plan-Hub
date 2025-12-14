@@ -2,9 +2,9 @@ import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 // ✅ IMPORT IMAGES
-import image1 from "../assets/image1.jpeg"
+import image1 from "../assets/image1.jpg"
 import image2 from "../assets/image2.png"
-import image3 from "../assets/image3.jpeg"
+import image3 from "../assets/image4.jpg"
 
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -38,14 +38,14 @@ export default function HeroSection() {
       {slides.map((slide, index) => (
         <div
           key={index}
-          className={`absolute inset-0 transition-opacity duration-700 Rs{
+          className={`absolute inset-0 transition-opacity duration-700 ${
             index === currentSlide ? "opacity-100" : "opacity-0"
           }`}
         >
           {/* Image */}
           <img
             src={slide.image}
-            alt={`Slide Rs{index + 1}`}
+            alt={`Slide ${index + 1}`}
             className="w-full h-full object-cover"
           />
 

@@ -1,4 +1,4 @@
-"use client"
+
 
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
@@ -157,7 +157,9 @@ export default function User() {
         : displayPlans.filter((plan) => subscribedPlans.includes(plan.id))
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
      
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -171,15 +173,15 @@ export default function User() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
             <h3 className="text-gray-400 text-sm mb-2">Subscribed Plans</h3>
-            <p className="text-3xl font-bold text-purple-500">{subscribedPlans.length}</p>
+            <p className="text-3xl font-bold text-blue-500">{subscribedPlans.length}</p>
           </div>
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
             <h3 className="text-gray-400 text-sm mb-2">Following Trainers</h3>
-            <p className="text-3xl font-bold text-purple-500">{followedTrainers.length}</p>
+            <p className="text-3xl font-bold text-blue-500">{followedTrainers.length}</p>
           </div>
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
             <h3 className="text-gray-400 text-sm mb-2">Available Plans</h3>
-            <p className="text-3xl font-bold text-purple-500">{displayPlans.length}</p>
+            <p className="text-3xl font-bold text-blue-500">{displayPlans.length}</p>
           </div>
         </div>
 
@@ -190,7 +192,7 @@ export default function User() {
               onClick={() => setActiveTab("all-plans")}
               className={`px-4 py-3 font-medium transition ${
                 activeTab === "all-plans"
-                  ? "text-purple-500 border-b-2 border-purple-500"
+                  ? "text-blue-500 border-b-2 border-blue-500"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -200,7 +202,7 @@ export default function User() {
               onClick={() => setActiveTab("my-feed")}
               className={`px-4 py-3 font-medium transition ${
                 activeTab === "my-feed"
-                  ? "text-purple-500 border-b-2 border-purple-500"
+                  ? "text-blue-500 border-b-2 border-blue-500"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -210,7 +212,7 @@ export default function User() {
               onClick={() => setActiveTab("subscribed")}
               className={`px-4 py-3 font-medium transition ${
                 activeTab === "subscribed"
-                  ? "text-purple-500 border-b-2 border-purple-500"
+                  ? "text-blue-500 border-b-2 border-blue-500"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -229,25 +231,25 @@ export default function User() {
                     <h3 className="text-xl font-bold mb-2">{plan.title}</h3>
                     <button
                       onClick={() => openTrainerProfile(plan.trainerId)}
-                      className="text-purple-400 hover:text-purple-300 text-sm transition"
+                      className="text-blue-400 hover:text-blue-300 text-sm transition"
                     >
                       by {plan.trainer}
                     </button>
                   </div>
                   {isSubscribed(plan.id) && (
-                    <span className="bg-purple-600 text-white text-xs px-3 py-1 rounded-full">Subscribed</span>
+                    <span className="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">Subscribed</span>
                   )}
                 </div>
                 <p className="text-gray-400 text-sm mb-4">{plan.description}</p>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-bold text-purple-500">Rs{plan.price}</span>
+                  <span className="text-2xl font-bold text-blue-500">Rs{plan.price}</span>
                   <span className="text-gray-400 text-sm">{plan.duration}</span>
                 </div>
                 <div className="flex gap-2">
                   {isSubscribed(plan.id) ? (
                     <button
                       onClick={() => openPlanDetails(plan)}
-                      className="flex-1 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition"
+                      className="flex-1 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition"
                     >
                       View Full Details
                     </button>
@@ -255,13 +257,13 @@ export default function User() {
                     <>
                       <button
                         onClick={() => openPlanDetails(plan)}
-                        className="flex-1 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition"
+                        className="flex-1 bg-gray-800 hover:bg-gray-700 px-4 py-2 text-white rounded-lg transition"
                       >
                         Preview
                       </button>
                       <button
                         onClick={() => handleSubscribe(plan)}
-                        className="flex-1 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition"
+                        className="flex-1 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition"
                       >
                         Subscribe
                       </button>
@@ -282,14 +284,14 @@ export default function User() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className="text-xl font-bold">{trainer.name}</h3>
-                    <p className="text-purple-400 text-sm">{trainer.specialty}</p>
+                    <p className="text-blue-400 text-sm">{trainer.specialty}</p>
                   </div>
                   <button
                     onClick={() => toggleFollow(trainer.id)}
                     className={`px-4 py-2 rounded-lg transition ${
                       followedTrainers.includes(trainer.id)
                         ? "bg-gray-800 hover:bg-gray-700 text-white"
-                        : "bg-purple-600 hover:bg-purple-700 text-white"
+                        : "bg-blue-600 hover:bg-blue-700 text-white"
                     }`}
                   >
                     {followedTrainers.includes(trainer.id) ? "Following" : "Follow"}
@@ -301,7 +303,7 @@ export default function User() {
                 </div>
                 <button
                   onClick={() => openTrainerProfile(trainer.id)}
-                  className="w-full bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition"
+                  className="w-full bg-gray-800 hover:bg-gray-700 px-4 py-2 text-white rounded-lg transition"
                 >
                   View Profile
                 </button>
@@ -319,7 +321,7 @@ export default function User() {
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h2 className="text-2xl font-bold mb-2">{selectedPlan.title}</h2>
-                  <p className="text-purple-400">by {selectedPlan.trainer}</p>
+                  <p className="text-blue-400">by {selectedPlan.trainer}</p>
                 </div>
                 <button onClick={closePlanDetails} className="text-gray-400 hover:text-white text-2xl transition">
                   ×
@@ -329,7 +331,7 @@ export default function User() {
                 <p className="text-gray-400 mb-4">{selectedPlan.description}</p>
                 {isSubscribed(selectedPlan.id) ? (
                   <div>
-                    <h3 className="text-lg font-bold mb-2 text-purple-400">Full Plan Details:</h3>
+                    <h3 className="text-lg font-bold mb-2 text-blue-400">Full Plan Details:</h3>
                     <p className="text-gray-300">{selectedPlan.fullDetails}</p>
                   </div>
                 ) : (
@@ -337,7 +339,7 @@ export default function User() {
                     <p className="text-gray-400 mb-4">Subscribe to view full plan details and access all features.</p>
                     <button
                       onClick={() => handleSubscribe(selectedPlan)}
-                      className="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-lg transition"
+                      className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg transition"
                     >
                       Subscribe for Rs{selectedPlan.price}
                     </button>
@@ -345,7 +347,7 @@ export default function User() {
                 )}
               </div>
               <div className="flex gap-4 text-sm">
-                <span className="text-purple-400 font-bold text-xl">Rs{selectedPlan.price}</span>
+                <span className="text-blue-400 font-bold text-xl">Rs{selectedPlan.price}</span>
                 <span className="text-gray-400">{selectedPlan.duration}</span>
               </div>
             </div>
@@ -387,7 +389,7 @@ export default function User() {
               </button>
               <button
                 onClick={processPayment}
-                className="flex-1 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition"
               >
                 Pay Now
               </button>
@@ -404,7 +406,7 @@ export default function User() {
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <h2 className="text-3xl font-bold mb-2">{selectedTrainerProfile.name}</h2>
-                  <p className="text-purple-400 text-lg">{selectedTrainerProfile.specialty}</p>
+                  <p className="text-blue-400 text-lg">{selectedTrainerProfile.specialty}</p>
                 </div>
                 <button onClick={closeTrainerProfile} className="text-gray-400 hover:text-white text-2xl transition">
                   ×
@@ -425,7 +427,7 @@ export default function User() {
                 className={`w-full mb-6 px-6 py-3 rounded-lg transition ${
                   followedTrainers.includes(selectedTrainerProfile.id)
                     ? "bg-gray-800 hover:bg-gray-700 text-white"
-                    : "bg-purple-600 hover:bg-purple-700 text-white"
+                    : "bg-blue-600 hover:bg-blue-700 text-white"
                 }`}
               >
                 {followedTrainers.includes(selectedTrainerProfile.id) ? "Unfollow" : "Follow"}
@@ -440,18 +442,18 @@ export default function User() {
                         <div className="flex justify-between items-start mb-2">
                           <h4 className="font-bold">{plan.title}</h4>
                           {isSubscribed(plan.id) && (
-                            <span className="bg-purple-600 text-white text-xs px-2 py-1 rounded-full">Subscribed</span>
+                            <span className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">Subscribed</span>
                           )}
                         </div>
                         <p className="text-gray-400 text-sm mb-2">{plan.description}</p>
                         <div className="flex justify-between items-center">
-                          <span className="text-purple-400 font-bold">Rs{plan.price}</span>
+                          <span className="text-blue-400 font-bold">Rs{plan.price}</span>
                           <button
                             onClick={() => {
                               closeTrainerProfile()
                               openPlanDetails(plan)
                             }}
-                            className="bg-gray-700 hover:bg-gray-600 px-4 py-1 rounded-lg text-sm transition"
+                            className="bg-gray-700 hover:bg-gray-600 px-4 py-1 text-white rounded-lg text-sm transition"
                           >
                             View
                           </button>

@@ -49,7 +49,9 @@ export default function Signup() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+    <div className="min-h-screen text-white flex items-center justify-center px-4 py-12" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold">Create Account</h1>
@@ -68,7 +70,7 @@ export default function Signup() {
                   onClick={() => setRole(item)}
                   className={`py-3 rounded-lg font-medium transition ${
                     role === item
-                      ? "bg-purple-600"
+                      ? "bg-blue-600"
                       : "bg-gray-800 hover:bg-gray-700"
                   }`}
                 >
@@ -93,7 +95,7 @@ export default function Signup() {
               value={formData.fullName}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <input
@@ -103,7 +105,7 @@ export default function Signup() {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             {role === "trainer" && (
@@ -114,7 +116,7 @@ export default function Signup() {
                 value={formData.specialization}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
               />
             )}
 
@@ -125,7 +127,7 @@ export default function Signup() {
               value={formData.password}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <input
@@ -135,13 +137,13 @@ export default function Signup() {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+              className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-purple-600 py-3 rounded-lg font-medium hover:bg-purple-700 transition disabled:opacity-50"
+              className="w-full bg-blue-600 py-3 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-50"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
@@ -149,7 +151,7 @@ export default function Signup() {
 
           <p className="text-center text-gray-400 mt-6">
             Already have an account?{" "}
-            <Link to="/login" className="text-purple-400 hover:underline">
+            <Link to="/login" className="text-blue-400 hover:underline">
               Login
             </Link>
           </p>

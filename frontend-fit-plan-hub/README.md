@@ -1,16 +1,56 @@
-# React + Vite
+Fit Plan Hub – Frontend (MERN Stack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the frontend application for Fit Plan Hub, a fitness platform that connects trainees with certified trainers, allows users to browse fitness plans, manage subscriptions, and access role-based dashboards. The frontend is built with React + Vite for high performance and scalability.
 
-Currently, two official plugins are available:
+# Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+React.js – UI library
 
-## React Compiler
+Vite – Fast build tool
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React Router DOM – Client-side routing
 
-## Expanding the ESLint configuration
+Axios / Fetch – API communication
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tailwind CSS / Custom CSS – Styling
+
+# User Roles & Access
+
+- Visitor
+
+Browse landing page
+
+View fitness plans
+
+View trainer profiles
+
+Sign up / Login
+
+- Trainee (User)
+
+View & subscribe to plans
+
+Follow trainers
+
+Access subscribed content
+
+Manage profile
+
+- Trainer
+
+Create and manage fitness plans
+
+View followers
+
+Post updates / feeds
+
+Role-based routing and UI rendering are handled inside App.jsx and protected routes.
+
+# Getting Started
+1 Install Dependencies
+npm install
+2️ Start Development Server
+npm run dev
+
+The app will run on:
+http://localhost:5173

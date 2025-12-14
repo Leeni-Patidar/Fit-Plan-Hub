@@ -1,4 +1,4 @@
-"use client"
+
 
 import { useState, useEffect } from "react"
 import api from "../../api/axios"
@@ -24,7 +24,8 @@ export default function TrainerDashboard() {
   const [followersCount, setFollowersCount] = useState(0)
   const [trainerProfile, setTrainerProfile] = useState({
     name: "",
-    specialization: ""
+    specialization: "",
+    email: ""
   })
 
   const handleInputChange = (e) => {
@@ -123,22 +124,30 @@ export default function TrainerDashboard() {
         setLoading(true)
         setError("")
         const token = localStorage.getItem("token")
+        const authHeader = token && token.startsWith("Bearer ") ? token : token ? `Bearer ${token}` : null
         const [{ data: plansData }, { data: followersData }] = await Promise.all([
-          api.get("/plans/mine", { headers: { Authorization: token } }),
-          api.get("/users/followers/me", { headers: { Authorization: token } })
+          api.get("/plans/mine", { headers: authHeader ? { Authorization: authHeader } : {} }),
+          api.get("/users/followers/me", { headers: authHeader ? { Authorization: authHeader } : {} })
         ])
         setPlans(plansData)
         setFollowersCount(followersData.length)
         
         // Fetch profile data separately
         try {
-          const { data: profileData } = await api.get("/auth/profile", { headers: { Authorization: token } })
+          const { data: profileData } = await api.get("/auth/profile", { headers: authHeader ? { Authorization: authHeader } : {} })
           setTrainerProfile({
-            name: profileData.name,
-            specialization: profileData.specialization || ""
+            name: profileData.name || "",
+            specialization: profileData.specialization || "",
+            email: profileData.email || ""
           })
         } catch (profileErr) {
           console.error("Profile fetch error:", profileErr)
+          // fallback: try to read name from localStorage if available
+          const localName = localStorage.getItem("userName") || localStorage.getItem("name")
+          const localSpec = localStorage.getItem("specialization")
+          if (localName) {
+            setTrainerProfile({ name: localName, specialization: localSpec || "", email: localStorage.getItem('email') || '' })
+          }
           // Continue without profile data
         }
       } catch (err) {
@@ -156,13 +165,15 @@ export default function TrainerDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       
 
       <div className="pt-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">Trainer Dashboard</h1>
+          <h1 className="text-4xl font-bold mb-2">Hi , Welcome Trainer</h1>
           <p className="text-gray-400">Manage your fitness plans and track your progress</p>
         </div>
 
@@ -170,12 +181,12 @@ export default function TrainerDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
             <div className="text-gray-400 text-sm mb-1">Total Plans</div>
-            <div className="text-3xl font-bold text-purple-500">{plans.length}</div>
+            <div className="text-3xl font-bold text-blue-500">{plans.length}</div>
           </div>
           
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
             <div className="text-gray-400 text-sm mb-1">Followers</div>
-            <div className="text-3xl font-bold text-purple-500">{followersCount}</div>
+            <div className="text-3xl font-bold text-blue-500">{followersCount}</div>
           </div>
           
 
@@ -186,7 +197,7 @@ export default function TrainerDashboard() {
           <h2 className="text-2xl font-bold">My Fitness Plans</h2>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
           >
             + Create New Plan
           </button>
@@ -201,7 +212,7 @@ export default function TrainerDashboard() {
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-400">Price:</span>
-                  <span className="font-semibold text-purple-500">Rs{plan.price}</span>
+                  <span className="font-semibold text-blue-500">Rs{plan.price}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-400">Duration:</span>
@@ -237,22 +248,22 @@ export default function TrainerDashboard() {
             <div>
               <div className="mb-4">
                 <div className="text-gray-400 text-sm mb-1">Name</div>
-                <div className="text-lg font-semibold">{trainerProfile.name}</div>
+                <div className="text-lg font-semibold">{trainerProfile.name || trainerProfile.email || "Not provided"}</div>
               </div>
               <div className="mb-4">
                 <div className="text-gray-400 text-sm mb-1">Specialization</div>
-                <div className="text-lg font-semibold">{trainerProfile.specialization}</div>
+                <div className="text-lg font-semibold">{trainerProfile.specialization || "Not provided"}</div>
               </div>
              
             </div>
             <div>
               <div className="mb-4">
                 <div className="text-gray-400 text-sm mb-1">Total Followers</div>
-                <div className="text-lg font-semibold text-purple-500">{followersCount}</div>
+                <div className="text-lg font-semibold text-blue-500">{followersCount}</div>
               </div>
               <div className="mb-4">
                 <div className="text-gray-400 text-sm mb-1">Active Plans</div>
-                <div className="text-lg font-semibold text-purple-500">{plans.length}</div>
+                <div className="text-lg font-semibold text-blue-500">{plans.length}</div>
               </div>
               
             </div>
@@ -262,14 +273,22 @@ export default function TrainerDashboard() {
 
       {/* Create/Edit Plan Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-50">
-          <div className="bg-gray-900 rounded-lg max-w-2xl w-full p-8 border border-gray-800 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-gray-900/95 rounded-lg max-w-2xl w-full p-8 border border-gray-800 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">{editingPlan ? "Edit Plan" : "Create New Plan"}</h2>
               <button onClick={handleCloseModal} className="text-gray-400 hover:text-white text-2xl">
                 ×
               </button>
             </div>
+            {trainerProfile.name && (
+              <div className="mb-4 text-sm text-gray-300">
+                Trainer: <span className="font-semibold text-gray-100">{trainerProfile.name}</span>
+                {trainerProfile.specialization && (
+                  <span className="ml-2">— {trainerProfile.specialization}</span>
+                )}
+              </div>
+            )}
             <form onSubmit={editingPlan ? handleUpdatePlan : handleCreatePlan}>
               <div className="space-y-4">
                 <div>
@@ -280,7 +299,7 @@ export default function TrainerDashboard() {
                     value={formData.title}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
                     placeholder="e.g., Weight Loss Program"
                   />
                 </div>
@@ -292,7 +311,7 @@ export default function TrainerDashboard() {
                     onChange={handleInputChange}
                     required
                     rows={4}
-                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
                     placeholder="Describe your fitness plan in detail..."
                   />
                 </div>
@@ -306,7 +325,7 @@ export default function TrainerDashboard() {
                     required
                     min="0"
                     step="0.01"
-                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
                     placeholder="99.99"
                   />
                 </div>
@@ -318,7 +337,7 @@ export default function TrainerDashboard() {
                     value={formData.duration}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
                     placeholder="e.g., 12 weeks, 3 months"
                   />
                 </div>
@@ -326,7 +345,7 @@ export default function TrainerDashboard() {
               <div className="flex gap-4 mt-6">
                 <button
                   type="submit"
-                  className="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
                 >
                   {editingPlan ? "Update Plan" : "Create Plan"}
                 </button>

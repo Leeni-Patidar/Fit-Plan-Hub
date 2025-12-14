@@ -14,7 +14,7 @@ export default function Review() {
     {
       id: 2,
       userName: "David Martinez",
-      rating: 5,
+      rating: 3,
       trainerName: "Emily Chen",
       title: "Best Decision Ever",
       description:
@@ -32,7 +32,7 @@ export default function Review() {
     {
       id: 4,
       userName: "Michael Brown",
-      rating: 5,
+      rating: 4,
       trainerName: "Sarah Williams",
       title: "Exceeded Expectations",
       description:
@@ -56,40 +56,14 @@ export default function Review() {
       description:
         "Lisa's CrossFit approach pushed me beyond my limits. I've gained strength I never thought possible and made great friends in the process.",
     },
-    {
-      id: 7,
-      userName: "Emily Taylor",
-      rating: 5,
-      trainerName: "Mike Thompson",
-      title: "Highly Professional",
-      description:
-        "Mike's attention to form and technique prevented injuries while maximizing results. His workout plans are well-structured and progressive.",
-    },
-    {
-      id: 8,
-      userName: "Chris Anderson",
-      rating: 5,
-      trainerName: "Emily Chen",
-      title: "Outstanding Support",
-      description:
-        "Emily provides constant encouragement and adjusts workouts based on my progress. She truly cares about her clients' success and well-being.",
-    },
-    {
-      id: 9,
-      userName: "Rachel Green",
-      rating: 4,
-      trainerName: "Alex Rivera",
-      title: "Fantastic Experience",
-      description:
-        "Alex's pilates sessions improved my posture and reduced my back pain significantly. The personalized attention makes all the difference.",
-    },
+
   ]
 
   const renderStars = (rating) => {
     return (
       <div className="flex gap-1">
         {[...Array(5)].map((_, index) => (
-          <span key={index} className={`text-xl Rs{index < rating ? "text-yellow-400" : "text-gray-600"}`}>
+          <span key={index} className={`text-xl ${index < rating ? "text-yellow-400" : "text-gray-600"}`}>
             ★
           </span>
         ))}
@@ -98,10 +72,12 @@ export default function Review() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-20 py-16">
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold mb-4">Client Reviews</h1>
           <p className="text-gray-400 text-lg">See what our clients have to say about their transformation journey</p>
@@ -115,7 +91,7 @@ export default function Review() {
                 {renderStars(review.rating)}
               </div>
 
-              <p className="text-purple-400 text-sm mb-3">Trainer: {review.trainerName}</p>
+              <p className="text-blue-400 text-sm mb-3">Trainer: {review.trainerName}</p>
 
               <h4 className="text-lg font-medium mb-2">{review.title}</h4>
 

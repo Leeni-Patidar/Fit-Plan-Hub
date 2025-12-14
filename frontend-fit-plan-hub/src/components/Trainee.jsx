@@ -1,4 +1,4 @@
-"use client"
+
 
 import { useState } from "react"
 import { UserPlus, UserMinus, Star, Users } from "lucide-react"
@@ -15,32 +15,29 @@ export default function Trainee() {
       id: 1,
       name: "Sarah Johnson",
       specialty: "Strength Training & HIIT",
-      followers: 12500,
+      followers: 150,
       rating: 4.9,
-      experience: "8 years",
-      image: "/female-fitness-trainer.jpg",
       isFollowing: false,
       bio: "Certified personal trainer specializing in strength building and high-intensity workouts",
+      image:"../assests/trainer_image/trainer2.jpg"
     },
     {
       id: 2,
       name: "Mike Chen",
       specialty: "Yoga & Flexibility",
-      followers: 8300,
+      followers: 830,
       rating: 4.8,
-      experience: "6 years",
-      image: "/male-yoga-instructor.jpg",
+      image: "../assests/trainer_image/trainer1.jpg",
       isFollowing: false,
       bio: "Yoga instructor focused on mindfulness and flexibility for overall wellness",
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
+      name: "Jone Rodriguez",
       specialty: "Weight Loss & Cardio",
-      followers: 15200,
+      followers: 152,
       rating: 5.0,
-      experience: "10 years",
-      image: "/female-cardio-trainer.jpg",
+      image: "../assests/trainer_image/trainer3.jpg",
       isFollowing: true,
       bio: "Weight loss expert helping clients achieve sustainable fitness transformations",
     },
@@ -63,7 +60,9 @@ export default function Trainee() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen" style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)'
+    }}>
       <div className="max-w-7xl mx-auto px-4 py-16">
 
         {/* Header */}
@@ -90,14 +89,14 @@ export default function Trainee() {
                 />
                 <div className="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full flex items-center gap-1">
                   <Star className="text-yellow-500 fill-yellow-500" size={16} />
-                  <span className="text-sm font-bold">{trainer.rating}</span>
+                  <span className="text-sm font-bold text-white">{trainer.rating}</span>
                 </div>
               </div>
 
               {/* Info */}
               <div className="p-6">
                 <h3 className="text-2xl font-bold mb-2">{trainer.name}</h3>
-                <p className="text-purple-500 font-semibold mb-3">
+                <p className="text-blue-500 font-semibold mb-3">
                   {trainer.specialty}
                 </p>
                 <p className="text-gray-400 text-sm mb-4">{trainer.bio}</p>
@@ -117,7 +116,7 @@ export default function Trainee() {
                     className={`w-full py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-all Rs{
                       trainer.isFollowing
                         ? "bg-gray-800 hover:bg-gray-700"
-                        : "bg-purple-500 hover:bg-purple-600"
+                        : "bg-blue-500 hover:bg-blue-600"
                     }`}
                   >
                     {trainer.isFollowing ? (

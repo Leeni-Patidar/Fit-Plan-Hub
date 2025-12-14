@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 // HeroSection removed so Visitor is the landing page
 
-import Visitor from "./pages/Visiter/Visiter"
+import Visitor from "./pages/Visitor/Visitor"
 import User from "./pages/User/User"
 import Trainer from "./pages/Trainer/Trainer"
 import Login from "./components/Login"

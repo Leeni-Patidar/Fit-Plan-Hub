@@ -1,6 +1,26 @@
 @import "tailwindcss";
 
+:root {
+  --site-text: #111827; /* default dark text (gray-900) */
+}
+
 html {
-    scroll-behavior: smooth;
-  }
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--site-text);
+}
+
+/* Make placeholder text white on dark backgrounds */
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: rgba(255,255,255,0.75);
+}
+
+/* Tailwind-compatible utility fallback for browsers not using placeholder pseudo */
+.placeholder-white::-webkit-input-placeholder { color: rgba(255,255,255,0.75); }
+.placeholder-white:-ms-input-placeholder { color: rgba(255,255,255,0.75); }
+.placeholder-white::placeholder { color: rgba(255,255,255,0.75); }
   

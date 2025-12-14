@@ -8,7 +8,10 @@ import Reviews from "../../components/Reviews"
 
 export default function Visitor() {
   return (
-    <>
+    <div style={{
+      background: 'linear-gradient(135deg, #2C2B30 0%, #4F4F51 50%, #D6D6D6 100%)',
+      minHeight: '100vh'
+    }}>
       {/* Hero Section - Landing Page Banner */}
       <section id="hero">
         <HeroSection />
@@ -40,6 +43,6 @@ export default function Visitor() {
       </section>
 
       
-    </>
+    </div>
   )
 }
